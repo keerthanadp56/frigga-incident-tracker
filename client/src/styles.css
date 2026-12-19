@@ -1,0 +1,64 @@
+﻿:root {
+  --bg: #0b1020;
+  --surface: #121a2f;
+  --surface-2: #18223d;
+  --text: #e6ecff;
+  --muted: #9aa7cc;
+  --border: rgba(230, 236, 255, 0.12);
+  --accent: #5b8cff;
+  --accent-hover: #4778f5;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+h2 { margin: 28px 0 12px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+.card, .form-panel, .filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+input, select, textarea, button { font-family: inherit; font-size: 14px; }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+button {
+  padding: 10px 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+button.primary { background: var(--accent); color: #fff; }
+button.primary:hover { background: var(--accent-hover); }
+
+.service-tag {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(91, 140, 255, 0.16);
+  color: #b8ceff;
+}
