@@ -1,64 +1,149 @@
-﻿:root {
-  --bg: #0b1020;
-  --surface: #121a2f;
-  --surface-2: #18223d;
-  --text: #e6ecff;
-  --muted: #9aa7cc;
-  --border: rgba(230, 236, 255, 0.12);
-  --accent: #5b8cff;
-  --accent-hover: #4778f5;
-  --radius: 12px;
+:root {
+  --bg: #070b16;
+  --bg-glow-1: rgba(56, 189, 248, 0.16);
+  --bg-glow-2: rgba(99, 102, 241, 0.15);
+  --surface: rgba(17, 25, 46, 0.86);
+  --surface-2: rgba(25, 36, 66, 0.92);
+  --text: #f1f5ff;
+  --muted: #a9b7d6;
+  --border: rgba(148, 179, 235, 0.2);
+  --accent: #38bdf8;
+  --accent-2: #6366f1;
+  --accent-text: #04101d;
+  --radius: 14px;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
 
 body {
-  margin: 0;
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
-  background: var(--bg);
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--text);
+  background:
+    radial-gradient(900px 460px at 12% -8%, var(--bg-glow-1), transparent 60%),
+    radial-gradient(780px 420px at 92% 4%, var(--bg-glow-2), transparent 62%),
+    linear-gradient(180deg, #070b16 0%, #0a1020 55%, #070b16 100%);
   -webkit-font-smoothing: antialiased;
 }
 
-.container { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
-h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-h2 { margin: 28px 0 12px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-.subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 36px 22px 72px;
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(24, 36, 68, 0.92), rgba(14, 21, 40, 0.88));
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.brand-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.1);
+  padding: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+h1 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 28px 0 12px;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
 
 .card, .form-panel, .filter-bar {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-input, select, textarea, button { font-family: inherit; font-size: 14px; }
+input, select, textarea, button {
+  font-family: inherit;
+  font-size: 15px;
+}
+
 input, select, textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 11px 14px;
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
 }
 
 button {
-  padding: 10px 14px;
+  padding: 11px 16px;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid transparent;
   cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
 }
 
-button.primary { background: var(--accent); color: #fff; }
-button.primary:hover { background: var(--accent-hover); }
+button:active {
+  transform: translateY(1px);
+}
+
+button.primary, button[type="submit"] {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-text);
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+}
+
+button.primary:hover, button[type="submit"]:hover {
+  filter: brightness(1.08);
+}
 
 .service-tag {
   font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 12px;
-  padding: 2px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(91, 140, 255, 0.16);
-  color: #b8ceff;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.3);
 }
