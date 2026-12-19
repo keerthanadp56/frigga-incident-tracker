@@ -25,7 +25,29 @@ export default function App() {
     setError('');
     try {
       const res = await fetch(`${API_BASE}/api/incidents`);
-      if (!res.ok) throw new Error(`Failed to load incidents (${res.status})`); const json = await res.json(); const list = Array.isArray(json) ? json : Array.isArray(json?.data) ? json.data : []; setIncidents(list); } catch (err) { setError(err.message \vert{}\vert{} 'Unable to fetch incidents'); } finally { setLoading(false); } }  useEffect(() => { loadIncidents(); }, []);  async function handleCreate(e) { e.preventDefault(); if (!title.trim() \vert{}\vert{} !service.trim()) return;  setSubmitting(true); setError(''); try { const res = await fetch(`${API_BASE}/api/incidents`, {
+      if (!res.ok) throw new Error(`Failed to load incidents (${res.status})`);
+      const json = await res.json();
+      const list = Array.isArray(json) ? json : Array.isArray(json?.data) ? json.data : [];
+      setIncidents(list);
+    } catch (err) {
+      setError(err.message || 'Unable to fetch incidents');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadIncidents();
+  }, []);
+
+  async function handleCreate(e) {
+    e.preventDefault();
+    if (!title.trim() || !service.trim()) return;
+
+    setSubmitting(true);
+    setError('');
+    try {
+      const res = await fetch(`${API_BASE}/api/incidents`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
