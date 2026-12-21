@@ -97,6 +97,3 @@ Used the Code0 VS Code extension (`frigga.code0`) during development and indepen
 
 ```
 
-*(Note: Just make sure `1-dashboard.png` matches the exact filename of the PNG you uploaded to your GitHub repo root.)*
-
-```
